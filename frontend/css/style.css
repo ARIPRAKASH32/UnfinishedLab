@@ -1,0 +1,1018 @@
+/* ==========================================================================
+   Half-Finished Projects Museum — Global Design System
+   Modern Museum Aesthetic: Cream walls, Navy typography, Coral accents
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Core Brand Palette */
+  --color-navy: #14213D;
+  --color-cream: #FFF6E9;
+  --color-coral: #FF6B5E;
+  --color-white: #FFFFFF;
+
+  /* Supporting Tokens */
+  --color-muted: #F4E9D8;
+  --color-muted-deep: #E9DAC4;
+  --color-muted-text: #4A5568;
+  --color-border: rgba(20, 33, 61, 0.16);
+  --color-border-strong: rgba(20, 33, 61, 0.34);
+  --color-coral-hover: #FF5547;
+  --color-danger: #B42318;
+  --color-danger-bg: #FEF3F2;
+  --color-success: #067647;
+  --color-success-bg: #ECFDF3;
+
+  /* Typography */
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-note: 'Caveat', cursive;
+
+  /* Motion */
+  --ease-museum: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-base: 200ms;
+  --t-slow: 250ms;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 6px rgba(20, 33, 61, 0.06);
+  --shadow-md: 0 8px 20px rgba(20, 33, 61, 0.10);
+  --shadow-lg: 0 14px 32px rgba(20, 33, 61, 0.14);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Bootstrap 5 Overrides (eliminate default blue) */
+  --bs-primary: #FF6B5E;
+  --bs-primary-rgb: 255, 107, 94;
+  --bs-secondary: #14213D;
+  --bs-secondary-rgb: 20, 33, 61;
+  --bs-body-bg: #FFF6E9;
+  --bs-body-color: #14213D;
+  --bs-body-font-family: var(--font-body);
+  --bs-border-color: rgba(20, 33, 61, 0.16);
+  --bs-link-color: #14213D;
+  --bs-link-hover-color: #14213D;
+  --bs-focus-ring-color: rgba(20, 33, 61, 0.3);
+}
+
+/* Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-cream);
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.font-note {
+  font-family: var(--font-note);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--color-navy);
+}
+
+.text-muted-museum {
+  color: var(--color-muted-text) !important;
+}
+
+/* Links with sliding coral underline */
+a {
+  color: var(--color-navy);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-underline-coral {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  color: var(--color-navy);
+}
+
+.link-underline-coral::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-base) var(--ease-museum);
+}
+
+.link-underline-coral:hover::after,
+.link-underline-coral:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition:
+    transform var(--t-fast) var(--ease-museum),
+    box-shadow var(--t-base) var(--ease-museum),
+    background-color var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease;
+}
+
+.btn:hover:not(:disabled):not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn:active:not(:disabled):not(.disabled) {
+  transform: scale(0.97);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255, 107, 94, 0.35);
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary,
+.btn-coral {
+  background-color: var(--color-coral);
+  border: 2px solid var(--color-navy);
+  color: var(--color-navy);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-coral:hover:not(:disabled),
+.btn-primary:focus:not(:disabled),
+.btn-coral:focus:not(:disabled) {
+  background-color: var(--color-coral-hover);
+  border-color: var(--color-navy);
+  color: var(--color-navy);
+}
+
+.btn-outline-navy {
+  background-color: transparent;
+  border: 2px solid var(--color-navy);
+  color: var(--color-navy);
+}
+
+.btn-outline-navy:hover:not(:disabled) {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+}
+
+.btn-navy {
+  background-color: var(--color-navy);
+  border: 2px solid var(--color-navy);
+  color: var(--color-cream);
+}
+
+.btn-navy:hover:not(:disabled) {
+  background-color: #1E3158;
+  border-color: #1E3158;
+  color: var(--color-white);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--color-navy);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-muted);
+  box-shadow: none;
+}
+
+.btn-danger-soft {
+  background-color: var(--color-danger-bg);
+  border: 2px solid var(--color-danger);
+  color: var(--color-danger);
+}
+
+.btn-danger-soft:hover:not(:disabled) {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+.btn-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: museum-spin 0.65s linear infinite;
+}
+
+@keyframes museum-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.museum-navbar {
+  background-color: rgba(255, 246, 233, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--color-border-strong);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.museum-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-navy);
+}
+
+.museum-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.museum-navbar .nav-link {
+  color: var(--color-navy);
+  font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  position: relative;
+}
+
+.museum-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  right: 0.65rem;
+  bottom: 0.15rem;
+  height: 2px;
+  background-color: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-base) var(--ease-museum);
+}
+
+.museum-navbar .nav-link:hover::after,
+.museum-navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-toggler {
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.55rem;
+  color: var(--color-navy);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 94, 0.35);
+}
+
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--color-navy);
+}
+
+.museum-dropdown {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 0.4rem;
+}
+
+.museum-dropdown .dropdown-item {
+  border-radius: var(--radius-sm);
+  color: var(--color-navy);
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+}
+
+.museum-dropdown .dropdown-item:hover,
+.museum-dropdown .dropdown-item:focus {
+  background-color: var(--color-muted);
+  color: var(--color-navy);
+}
+
+/* ==========================================================================
+   Exhibit Cards (Hung Museum Frames)
+   ========================================================================== */
+.exhibit-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--t-slow) var(--ease-museum),
+    box-shadow var(--t-slow) var(--ease-museum);
+}
+
+.exhibit-card:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.exhibit-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-muted);
+  border-bottom: 1.5px solid var(--color-navy);
+}
+
+.exhibit-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--t-slow) var(--ease-museum);
+}
+
+.exhibit-card:hover .exhibit-card-media img {
+  transform: scale(1.04);
+}
+
+.exhibit-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--color-navy);
+  background: linear-gradient(135deg, var(--color-muted) 0%, var(--color-cream) 100%);
+  padding: 1rem;
+  text-align: center;
+}
+
+.exhibit-card-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.exhibit-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--color-navy);
+}
+
+.exhibit-card-desc {
+  font-size: 0.92rem;
+  color: var(--color-muted-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+/* Badges & Placards */
+.museum-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-navy);
+  background-color: var(--color-cream);
+  color: var(--color-navy);
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.museum-badge-coral {
+  background-color: var(--color-coral);
+  color: var(--color-navy);
+}
+
+.museum-badge-navy {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+}
+
+.reason-placard {
+  background-color: var(--color-cream);
+  border: 1.5px solid var(--color-navy);
+  border-left: 5px solid var(--color-coral);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem;
+}
+
+.reason-placard-label {
+  font-family: var(--font-note);
+  font-size: 1.15rem;
+  color: var(--color-navy);
+  margin-bottom: 0.2rem;
+}
+
+/* Progress Bar */
+.museum-progress {
+  height: 8px;
+  background-color: var(--color-muted);
+  border: 1px solid var(--color-navy);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.museum-progress-bar {
+  height: 100%;
+  background-color: var(--color-coral);
+  transition: width 350ms var(--ease-museum);
+}
+
+/* Like Button & Heart Pop */
+.btn-like {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-navy);
+  color: var(--color-navy);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: background-color var(--t-fast) ease, transform var(--t-fast) var(--ease-museum);
+}
+
+.btn-like:hover {
+  background-color: var(--color-muted);
+}
+
+.btn-like.is-liked {
+  background-color: rgba(255, 107, 94, 0.16);
+  border-color: var(--color-coral);
+  color: var(--color-navy);
+}
+
+.btn-like.is-liked svg {
+  fill: var(--color-coral);
+  stroke: var(--color-coral);
+  animation: heart-pop 280ms var(--ease-museum);
+}
+
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.38); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+.form-control,
+.form-select {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-navy);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.96rem;
+  transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-navy);
+  box-shadow: 0 0 0 3px rgba(255, 107, 94, 0.32);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+}
+
+.form-check-input {
+  border: 1.5px solid var(--color-navy);
+  cursor: pointer;
+}
+
+.form-check-input:checked {
+  background-color: var(--color-coral);
+  border-color: var(--color-navy);
+}
+
+.form-check-input:focus {
+  border-color: var(--color-navy);
+  box-shadow: 0 0 0 3px rgba(255, 107, 94, 0.32);
+}
+
+/* ==========================================================================
+   State Views (Loading, Empty, Error)
+   ========================================================================== */
+.museum-state-box {
+  background-color: var(--color-white);
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  max-width: 560px;
+  margin: 1.5rem auto;
+}
+
+.museum-state-box.is-error {
+  border-style: solid;
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.museum-state-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background-color: var(--color-muted);
+  color: var(--color-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.museum-state-box.is-error .museum-state-icon {
+  background-color: rgba(180, 35, 24, 0.12);
+  color: var(--color-danger);
+}
+
+.skeleton-card {
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  height: 100%;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--color-muted) 25%, #FBF3E7 50%, var(--color-muted) 75%);
+  background-size: 200% 100%;
+  animation: museum-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes museum-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ==========================================================================
+   Toasts
+   ========================================================================== */
+.museum-toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(360px, calc(100vw - 2.5rem));
+}
+
+.museum-toast {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  border: 1.5px solid var(--color-navy);
+  border-left: 5px solid var(--color-coral);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  animation: toast-in var(--t-base) var(--ease-museum);
+}
+
+.museum-toast.is-success {
+  border-left-color: #22C55E;
+}
+
+.museum-toast.is-error {
+  border-left-color: #F04438;
+}
+
+.museum-toast-close {
+  background: transparent;
+  border: 0;
+  color: var(--color-cream);
+  opacity: 0.8;
+  cursor: pointer;
+  padding: 0.1rem;
+  line-height: 1;
+}
+
+.museum-toast-close:hover {
+  opacity: 1;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Confirm Modal (Bootstrap override)
+   ========================================================================== */
+.museum-modal .modal-content {
+  background-color: var(--color-cream);
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.museum-modal .modal-header {
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.museum-modal .modal-footer {
+  border-top: 1.5px solid var(--color-border);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.museum-footer {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  border-top: 3px solid var(--color-coral);
+  margin-top: 4rem;
+}
+
+.museum-footer a {
+  color: var(--color-cream);
+  opacity: 0.88;
+  transition: opacity var(--t-fast) ease, color var(--t-fast) ease;
+}
+
+.museum-footer a:hover {
+  opacity: 1;
+  color: var(--color-coral);
+}
+
+.museum-footer-muted {
+  color: rgba(255, 246, 233, 0.72);
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .exhibit-card:hover,
+  .exhibit-card:hover .exhibit-card-media img,
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled) {
+    transform: none !important;
+  }
+
+  .hero-mist,
+  .hero-headline-group {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-snow-canvas {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Cinematic Full-Screen Hero (index.html)
+   ========================================================================== */
+body.has-hero-nav .museum-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  transition: background-color 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease;
+}
+
+body.has-hero-nav .museum-navbar .museum-brand,
+body.has-hero-nav .museum-navbar .nav-link,
+body.has-hero-nav .museum-navbar .navbar-toggler {
+  color: var(--color-white);
+}
+
+body.has-hero-nav .museum-navbar .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+body.has-hero-nav .museum-navbar .btn-outline-navy {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: var(--color-white);
+}
+
+body.has-hero-nav .museum-navbar .btn-outline-navy:hover {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+}
+
+body.has-hero-nav .museum-navbar.is-scrolled {
+  background-color: rgba(20, 33, 61, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.hero-cinema {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.hero-bg-layer {
+  position: absolute;
+  inset: -6%;
+  background-image: url('../assets/hero.jpg');
+  background-size: cover;
+  background-position: center 40%;
+  will-change: transform;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20, 33, 61, 0.72) 0%, rgba(20, 33, 61, 0.28) 42%, rgba(20, 33, 61, 0.78) 100%);
+  z-index: 1;
+}
+
+.hero-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.hero-mist {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  bottom: -4%;
+  height: 46%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse 60% 50% at 25% 80%, rgba(255, 246, 233, 0.22), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 70% 85%, rgba(255, 246, 233, 0.18), transparent 72%);
+  animation: mist-drift-a 26s ease-in-out infinite alternate;
+}
+
+.hero-mist-2 {
+  height: 36%;
+  opacity: 0.7;
+  animation: mist-drift-b 34s ease-in-out infinite alternate;
+  background:
+    radial-gradient(ellipse 50% 60% at 60% 90%, rgba(20, 33, 61, 0.55), transparent 68%),
+    radial-gradient(ellipse 60% 50% at 20% 95%, rgba(255, 246, 233, 0.16), transparent 70%);
+}
+
+@keyframes mist-drift-a {
+  from { transform: translateX(-4%); }
+  to { transform: translateX(4%); }
+}
+
+@keyframes mist-drift-b {
+  from { transform: translateX(3%); }
+  to { transform: translateX(-5%); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: clamp(6rem, 12vh, 9rem);
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+
+.hero-headline-group {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: hero-fade-up 850ms var(--ease-museum) both;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 233, 0.88);
+  margin-bottom: 0.75rem;
+}
+
+.hero-display-title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(3rem, 11vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.94) 55%, rgba(255, 255, 255, 0.14) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-bottom-panel {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.hero-note-card {
+  max-width: 390px;
+  border-left: 2.5px solid var(--color-coral);
+  padding-left: 1.25rem;
+  color: var(--color-white);
+}
+
+.hero-note-card h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  color: var(--color-white);
+  margin-bottom: 0.45rem;
+}
+
+.hero-note-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 246, 233, 0.86);
+  margin-bottom: 1.1rem;
+}
+
+.hero-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--color-coral);
+  color: var(--color-navy);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-coral);
+  transition: transform var(--t-fast) var(--ease-museum), background-color var(--t-fast) ease, box-shadow var(--t-base) ease;
+}
+
+.hero-pill-btn:hover {
+  background-color: var(--color-coral-hover);
+  color: var(--color-navy);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.hero-text-link {
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 107, 94, 0.85);
+  text-underline-offset: 4px;
+}
+
+.hero-text-link:hover {
+  color: var(--color-coral);
+}
+
+@media (max-width: 767.98px) {
+  .hero-bg-layer {
+    inset: 0;
+  }
+
+  .hero-bottom-panel {
+    justify-content: flex-start;
+  }
+
+  .hero-note-card {
+    max-width: 100%;
+  }
+}
