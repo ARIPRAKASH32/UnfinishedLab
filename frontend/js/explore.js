@@ -112,6 +112,7 @@
       }
 
       resultsEl.innerHTML = `
+        ${Common.renderCarousel(items)}
         <div class="row g-4">
           ${items.map(p => `<div class="col-12 col-sm-6 col-lg-4">${Common.renderExhibitCard(p)}</div>`).join('')}
         </div>`;
