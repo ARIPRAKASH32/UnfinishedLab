@@ -22,8 +22,8 @@
     }
     if (imgs.length === 1) {
       return `
-        <div class="border overflow-hidden mb-4 bg-white" style="border-color:var(--color-navy)!important;border-radius:var(--radius-md);">
-          <img src="${Common.escapeHtml(imgs[0])}" alt="${Common.escapeHtml(project.title)}" class="w-100 d-block" style="max-height:460px;object-fit:cover;">
+        <div class="border overflow-hidden mb-4 bg-dark" style="border-color:var(--color-border-strong)!important;border-radius:var(--radius-md);">
+          <img src="${Common.escapeHtml(imgs[0])}" alt="${Common.escapeHtml(project.title)}" class="w-100 d-block" style="max-height:460px;object-fit:cover;" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('div'),{className:'exhibit-card-placeholder',style:'aspect-ratio:16/9;',innerHTML:'<span class=&quot;h5 fw-semibold px-3 mb-0&quot;>'+this.alt.replace(/[<>&]/g,'')+'</span>'}));">
         </div>`;
     }
     return `
@@ -156,7 +156,7 @@
         API.getComments(projectId)
       ]);
 
-      document.title = `${project.title} — Half-Finished Projects Museum`;
+      document.title = `${project.title} — UnfinishedLab`;
       const me = Auth.getUser();
       const isOwner = Boolean(me && project.creator && project.creator.id === me.id && !project.isDeleted);
 

@@ -83,7 +83,7 @@
     const authHtml = user
       ? `
         <a href="post.html" class="btn btn-primary btn-sm">
-          ${ICONS.plus}<span>Post Exhibit</span>
+          ${ICONS.plus}<span>Post a project</span>
         </a>
         <div class="dropdown">
           <button class="btn btn-outline-navy btn-sm dropdown-toggle d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -93,6 +93,7 @@
           <ul class="dropdown-menu dropdown-menu-end museum-dropdown">
             <li><a class="dropdown-item" href="profile.html?u=${encodeURIComponent(user.username)}">My Profile</a></li>
             <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+            <li><a class="dropdown-item" href="admin.html">Admin Dashboard</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><button type="button" class="dropdown-item text-danger" id="nav-logout-btn">Sign Out</button></li>
           </ul>
@@ -100,24 +101,24 @@
       `
       : `
         <a href="login.html" class="btn btn-outline-navy btn-sm">Sign In</a>
-        <a href="register.html" class="btn btn-primary btn-sm">Join Museum</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Join Lab</a>
       `;
 
     mount.innerHTML = `
-      <nav class="navbar navbar-expand-md museum-navbar py-2" aria-label="Primary navigation">
+      <nav class="navbar navbar-expand-md museum-navbar py-3" aria-label="Primary navigation">
         <div class="container">
           <a class="museum-brand" href="index.html">
-            <span class="museum-brand-mark">${ICONS.logo}</span>
-            <span>Half-Finished Museum</span>
+            <img src="assets/logo.svg" alt="UnfinishedLab" width="34" height="34" style="border-radius:9px;flex-shrink:0;">
+            <span>UnfinishedLab</span>
           </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#museumNavCollapse" aria-controls="museumNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
             ${ICONS.menu}
           </button>
           <div class="collapse navbar-collapse" id="museumNavCollapse">
-            <ul class="navbar-nav me-auto ms-md-3 mb-2 mb-md-0 gap-md-1">
+            <ul class="navbar-nav mx-auto mb-2 mb-md-0 gap-md-3">
               <li class="nav-item"><a class="nav-link ${active('index.html')}" href="index.html">Home</a></li>
               <li class="nav-item"><a class="nav-link ${active('explore.html')}" href="explore.html">Explore</a></li>
-              <li class="nav-item"><a class="nav-link ${active('post.html')}" href="post.html">Submit</a></li>
+              <li class="nav-item"><a class="nav-link ${active('post.html')}" href="post.html">Post a project</a></li>
             </ul>
             <div class="d-flex flex-wrap align-items-center gap-2">
               ${authHtml}
@@ -144,34 +145,34 @@
           <div class="row g-4 align-items-start">
             <div class="col-md-5">
               <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="museum-brand-mark" style="background:#FF6B5E;color:#14213D;">${ICONS.logo}</span>
-                <span class="font-heading fs-5 fw-bold text-white">Half-Finished Projects Museum</span>
+                <img src="assets/logo.svg" alt="UnfinishedLab" width="30" height="30" style="border-radius:8px;flex-shrink:0;">
+                <span class="font-heading fs-5 fw-bold text-white">UnfinishedLab</span>
               </div>
               <p class="museum-footer-muted mb-0">
                 Your abandoned idea is someone else's starting point. Every remix keeps the original creator credited.
               </p>
             </div>
             <div class="col-6 col-md-3">
-              <h2 class="h6 text-white mb-3 font-heading">Exhibits</h2>
+              <h2 class="h6 mb-3 font-heading text-white">Exhibits</h2>
               <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
                 <li><a href="explore.html">Browse all exhibits</a></li>
                 <li><a href="explore.html?sort=popular">Most admired</a></li>
-                <li><a href="post.html">Post an unfinished project</a></li>
+                <li><a href="post.html">Post a project</a></li>
               </ul>
             </div>
             <div class="col-6 col-md-4">
-              <h2 class="h6 text-white mb-3 font-heading">Museum</h2>
+              <h2 class="h6 mb-3 font-heading text-white">UnfinishedLab</h2>
               <ul class="list-unstyled d-flex flex-column gap-2 mb-0 small">
                 <li><a href="index.html#how-it-works">How credit works</a></li>
                 <li><a href="login.html">Sign in</a></li>
-                <li><a href="register.html">Create an account</a></li>
+                <li><a href="register.html">Join Lab</a></li>
               </ul>
             </div>
           </div>
           <hr class="my-4" style="border-color:rgba(255,246,233,0.18);">
           <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small museum-footer-muted">
-            <span>&copy; ${new Date().getFullYear()} Half-Finished Projects Museum</span>
-            <span class="font-note text-white" style="font-size:1.15rem;">Nothing good is ever truly wasted.</span>
+            <span>&copy; ${new Date().getFullYear()} UnfinishedLab</span>
+            <span class="small text-white" style="opacity:0.8;">Nothing good is ever truly wasted.</span>
           </div>
         </div>
       </footer>
@@ -346,15 +347,47 @@
   }
 
   /* ------------------------------------------------------------------------
+     Bootstrap 5 Exhibits Carousel
+     ------------------------------------------------------------------------ */
+  function renderCarousel(items = []) {
+    const list = items.filter(p => p.images && p.images[0]).slice(0, 6);
+    if (list.length < 2) return '';
+    const id = 'exhibitsCarousel';
+    return `
+      <div id="${id}" class="carousel slide mb-5 overflow-hidden border" data-bs-ride="carousel" style="border-color:var(--color-border-strong)!important;border-radius:var(--radius-md);box-shadow:var(--shadow-md);">
+        <div class="carousel-inner">
+          ${list.map((p, idx) => `
+            <div class="carousel-item ${idx === 0 ? 'active' : ''}" data-bs-interval="${idx === 0 ? 5000 : 3500}">
+              <a href="project.html?id=${encodeURIComponent(p.id)}" class="d-block position-relative">
+                <img src="${escapeHtml(p.images[0])}" class="d-block w-100" alt="${escapeHtml(p.title)}" style="height:360px;object-fit:cover;" onerror="this.style.display='none'">
+                <div class="position-absolute bottom-0 start-0 end-0 p-3 p-md-4" style="background:linear-gradient(180deg,transparent 0%,rgba(11,18,34,0.88) 100%);">
+                  <span class="museum-badge museum-badge-coral mb-1">${escapeHtml(categoryLabel(p.category))}</span>
+                  <h3 class="h5 text-white mb-0">${escapeHtml(p.title)}</h3>
+                </div>
+              </a>
+            </div>`).join('')}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#${id}" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#${id}" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>`;
+  }
+
+  /* ------------------------------------------------------------------------
      Exhibit Card Component
      ------------------------------------------------------------------------ */
   function renderExhibitCard(p) {
-    const cover = p.images && p.images.length > 0
-      ? `<img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(p.title)}" loading="lazy">`
-      : `<div class="exhibit-card-placeholder">
-           ${ICONS.frame}
-           <span class="font-note">${escapeHtml(categoryLabel(p.category))} Exhibit</span>
+    const placeholderHtml = `<div class="exhibit-card-placeholder">
+           <span class="small fw-semibold px-2">${escapeHtml(p.title)}</span>
          </div>`;
+    const cover = p.images && p.images.length > 0
+      ? `<img src="${escapeHtml(p.images[0])}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('div'),{className:'exhibit-card-placeholder',innerHTML:'<span class=&quot;small fw-semibold px-2&quot;>'+this.alt.replace(/[<>&]/g,'')+'</span>'}));">`
+      : placeholderHtml;
 
     const remixBadge = p.remixType
       ? `<span class="museum-badge museum-badge-coral position-absolute top-0 end-0 m-2">${escapeHtml(p.remixType === 'continue' ? 'Continued' : 'Remix')}</span>`
@@ -418,12 +451,79 @@
     }
   }
 
+  function initScrollChrome() {
+    const updateNav = () => {
+      const nav = document.querySelector('.museum-navbar');
+      if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 36);
+    };
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll('.reveal-on-scroll');
+    if (reduced || !('IntersectionObserver' in window)) {
+      targets.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(el => io.observe(el));
+  }
+
+  /* Global Scrolling Page Loader (Uiverse.io by andrew-manzyk) */
+  function initPageLoader() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('ul-loader-overlay')) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'ul-loader-overlay';
+    overlay.className = 'ul-loader-overlay';
+    overlay.setAttribute('aria-label', 'Loading');
+    overlay.innerHTML = `
+      <div class="ul-loader">
+        ${Array.from({ length: 9 }).map(() => '<div class="ul-text"><span>Loading</span></div>').join('')}
+        <div class="ul-line"></div>
+      </div>`;
+    document.body.prepend(overlay);
+
+    const hide = () => {
+      overlay.classList.add('is-hidden');
+      setTimeout(() => overlay.remove(), 380);
+    };
+    setTimeout(hide, 500);
+  }
+
+  function initPasswordToggles() {
+    document.querySelectorAll('[data-toggle-password]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.togglePassword);
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      });
+    });
+  }
+
   /* Auto-init shared chrome */
   document.addEventListener('DOMContentLoaded', () => {
+    initPageLoader();
     renderNavbar();
     renderFooter();
+    initScrollChrome();
+    initPasswordToggles();
   });
-  global.addEventListener('hfpm:auth-changed', renderNavbar);
+  global.addEventListener('hfpm:auth-changed', () => {
+    renderNavbar();
+    const nav = document.querySelector('.museum-navbar');
+    if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 36);
+  });
 
   global.Common = {
     ICONS,
@@ -441,6 +541,7 @@
     renderEmpty,
     renderError,
     renderExhibitCard,
+    renderCarousel,
     setButtonLoading
   };
 })(window);
