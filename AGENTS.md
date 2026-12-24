@@ -1,4 +1,4 @@
-# Half-Finished Projects Museum
+# UnfinishedLab
 
 Users post unfinished projects, ideas and drawings with the reason they stopped.
 Others can continue or remix them. The original creator always gets credit.
