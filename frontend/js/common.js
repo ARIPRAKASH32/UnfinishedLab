@@ -80,7 +80,15 @@
 
     const active = (name) => (page === name ? 'active' : '');
 
-    const authHtml = user
+    const isAdminPage = window.location.pathname.includes('admin');
+    const authHtml = isAdminPage
+      ? `
+        <button type="button" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-2 ms-auto" id="admin-nav-logout-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Log Out</span>
+        </button>
+      `
+      : user
       ? `
         <a href="post.html" class="btn btn-primary btn-sm">
           ${ICONS.plus}<span>Post a project</span>
@@ -93,7 +101,6 @@
           <ul class="dropdown-menu dropdown-menu-end museum-dropdown">
             <li><a class="dropdown-item" href="profile.html?u=${encodeURIComponent(user.username)}">My Profile</a></li>
             <li><a class="dropdown-item" href="settings.html">Settings</a></li>
-            <li><a class="dropdown-item" href="admin.html">Admin Dashboard</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><button type="button" class="dropdown-item text-danger" id="nav-logout-btn">Sign Out</button></li>
           </ul>
@@ -107,26 +114,34 @@
     mount.innerHTML = `
       <nav class="navbar navbar-expand-md museum-navbar py-3" aria-label="Primary navigation">
         <div class="container">
-          <a class="museum-brand" href="index.html">
+          ${isAdminPage ? '<span class="museum-brand" style="cursor:default;">' : '<a class="museum-brand" href="index.html">'}
             <img src="assets/logo.svg" alt="UnfinishedLab" width="34" height="34" style="border-radius:9px;flex-shrink:0;">
             <span>UnfinishedLab</span>
-          </a>
+          ${isAdminPage ? '</span>' : '</a>'}
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#museumNavCollapse" aria-controls="museumNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
             ${ICONS.menu}
           </button>
           <div class="collapse navbar-collapse" id="museumNavCollapse">
-            <ul class="navbar-nav mx-auto mb-2 mb-md-0 gap-md-3">
+            ${window.location.pathname.includes('admin') ? '' : `<ul class="navbar-nav mx-auto mb-2 mb-md-0 gap-md-3">
               <li class="nav-item"><a class="nav-link ${active('index.html')}" href="index.html">Home</a></li>
               <li class="nav-item"><a class="nav-link ${active('explore.html')}" href="explore.html">Explore</a></li>
               <li class="nav-item"><a class="nav-link ${active('post.html')}" href="post.html">Post a project</a></li>
-            </ul>
-            <div class="d-flex flex-wrap align-items-center gap-2">
+            </ul>`}
+            <div class="d-flex flex-wrap align-items-center gap-2 ${isAdminPage ? 'ms-auto' : ''}">
               ${authHtml}
             </div>
           </div>
         </div>
       </nav>
     `;
+
+    const adminLogoutBtn = document.getElementById('admin-nav-logout-btn');
+    if (adminLogoutBtn) {
+      adminLogoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('unfinishedlab_admin_ok');
+        window.location.href = 'login.html';
+      });
+    }
 
     const logoutBtn = document.getElementById('nav-logout-btn');
     if (logoutBtn && global.Auth) {
