@@ -3,3 +3,4 @@
 - PR #3: backend sync & verification
 - PR #4: backend sync & verification
 - PR #5: backend sync & verification
+- PR #6: backend sync & verification
