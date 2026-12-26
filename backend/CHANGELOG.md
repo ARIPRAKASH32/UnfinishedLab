@@ -22,3 +22,4 @@
 - PR #22: backend sync & verification
 - PR #23: backend sync & verification
 - PR #24: backend sync & verification
+- PR #25: backend sync & verification
