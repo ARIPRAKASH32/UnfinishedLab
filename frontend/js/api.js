@@ -6,8 +6,8 @@
 (function (global) {
   'use strict';
 
-  const USE_MOCK = true;
-  const API_BASE = ''; // Same origin when served by Flask at http://127.0.0.1:5000
+  const USE_MOCK = false;
+  const API_BASE = window.location.port === '5000' ? '' : 'http://127.0.0.1:5000';
   const MOCK_DB_KEY = 'unfinishedlab_mock_db_v3';
 
   /* ------------------------------------------------------------------------

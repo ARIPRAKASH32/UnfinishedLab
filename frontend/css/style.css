@@ -298,16 +298,45 @@ a {
   color: var(--color-navy);
 }
 
-.museum-navbar .nav-link {
-  color: var(--color-navy);
-  font-weight: 500;
-  padding: 0.4rem 0.65rem;
-  position: relative;
+.museum-navbar .navbar-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid #e3e8ee;
+  border-radius: 999px;
 }
 
-.museum-navbar .nav-link:hover,
+.museum-navbar .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px !important;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5b6472;
+  white-space: nowrap;
+  transition:
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.museum-navbar .nav-link::after {
+  display: none !important;
+}
+
+.museum-navbar .nav-link:hover {
+  color: var(--color-navy);
+}
+
 .museum-navbar .nav-link.active {
-  color: var(--color-coral);
+  background: var(--color-navy);
+  color: #ffffff !important;
+  box-shadow: 0 1px 1px rgba(14, 17, 22, 0.06), 0 8px 18px -10px rgba(14, 17, 22, 0.5);
 }
 
 .museum-navbar .nav-link::after {
@@ -403,9 +432,9 @@ a {
 }
 
 .exhibit-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 107, 94, 0.55);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: var(--color-navy);
+  box-shadow: 0 12px 28px rgba(20, 33, 61, 0.12);
 }
 
 .exhibit-card-media {
@@ -520,7 +549,7 @@ a {
 
 .museum-progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-coral) 0%, #FF9B91 100%);
+  background-color: var(--color-coral);
   border-radius: var(--radius-pill);
   transition: width 350ms var(--ease-museum);
 }
@@ -936,34 +965,6 @@ a {
   background:
     linear-gradient(180deg, rgba(11, 18, 34, 0.72) 0%, rgba(20, 33, 61, 0.80) 100%),
     url('../assets/hero-bg.jpg') center bottom / cover no-repeat fixed;
-}
-
-/* Transparent navbar over the dark hero on index.html */
-body.has-hero-nav .museum-navbar:not(.is-scrolled) {
-  background-color: transparent;
-  backdrop-filter: none;
-  border-bottom-color: transparent;
-}
-
-body.has-hero-nav .museum-navbar:not(.is-scrolled) .museum-brand,
-body.has-hero-nav .museum-navbar:not(.is-scrolled) .nav-link,
-body.has-hero-nav .museum-navbar:not(.is-scrolled) .navbar-toggler {
-  color: var(--color-cream);
-}
-
-body.has-hero-nav .museum-navbar:not(.is-scrolled) .nav-link:hover,
-body.has-hero-nav .museum-navbar:not(.is-scrolled) .nav-link.active {
-  color: var(--color-white);
-}
-
-body.has-hero-nav .museum-navbar:not(.is-scrolled) .btn-outline-navy {
-  border-color: rgba(255, 246, 233, 0.55);
-  color: var(--color-cream);
-}
-
-body.has-hero-nav .museum-navbar:not(.is-scrolled) .btn-outline-navy:hover {
-  background-color: var(--color-cream);
-  color: var(--color-navy);
 }
 
 /* Footer (dark navy background) */
@@ -1397,7 +1398,7 @@ body::before {
 
 .uiverse-input-box label {
   position: absolute;
-  top: 50%;
+  top: 23px;
   left: 16px;
   transform: translateY(-50%);
   font-size: 0.9rem;

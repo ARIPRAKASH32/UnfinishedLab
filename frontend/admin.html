@@ -13,30 +13,42 @@
 
   <main class="py-5" style="padding-top:6.5rem!important;">
     <!-- Admin Login Gate -->
-    <div class="container d-none" id="admin-login-gate">
+    <div class="container d-none mt-4" id="admin-login-gate">
       <div class="row justify-content-center">
-        <div class="col-12 col-sm-9 col-md-6 col-lg-4">
-          <div class="glass-panel p-4 p-md-5 border" style="border-color:var(--color-border-strong)!important;">
-            <span class="font-note">Restricted</span>
-            <h1 class="h3 font-display mb-2">Admin Login</h1>
-            <p class="small text-muted-museum mb-3">Enter admin credentials to manage UnfinishedLab.</p>
-            <div id="admin-login-error" class="alert alert-danger d-none py-2 px-3 small" role="alert"></div>
-            <form id="admin-login-form">
-              <div class="mb-3">
-                <label for="admin-user" class="form-label small">Username</label>
-                <input type="text" id="admin-user" class="form-control" placeholder="admin" required>
+        <div class="col-12 col-lg-8">
+          <div class="bg-white border overflow-hidden row g-0" style="border-color:var(--color-border-strong)!important;border-radius:18px;box-shadow:var(--shadow-md);">
+            <div class="col-md-5 p-4 p-md-5 d-flex flex-column justify-content-between text-white" style="background:linear-gradient(160deg,#0B1222 0%,#14213D 100%);">
+              <div>
+                <img src="assets/logo.svg" alt="UnfinishedLab" width="40" height="40" style="border-radius:10px;" class="mb-4">
+                <span class="museum-badge museum-badge-coral mb-3">Lab Control</span>
+                <h1 class="h3 font-display text-white mb-2">Admin Portal</h1>
+                <p class="small mb-0" style="color:rgba(255,246,233,0.75);">Manage exhibits, creators, and community notes from one workspace.</p>
               </div>
-              <div class="mb-4">
-                <label for="admin-pass" class="form-label small">Password</label>
-                <div class="input-group">
-                  <input type="password" id="admin-pass" class="form-control" placeholder="Password" required>
-                  <button type="button" class="btn btn-outline-navy btn-sm px-3" data-toggle-password="admin-pass" aria-label="Show password">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </button>
+              <div class="small mt-4 pt-3 border-top" style="border-color:rgba(255,246,233,0.14)!important;color:rgba(255,246,233,0.65);">
+                UnfinishedLab &bull; Admin
+              </div>
+            </div>
+            <div class="col-md-7 p-4 p-md-5">
+              <h2 class="h4 font-display mb-1">Sign in to continue</h2>
+              <p class="small text-muted-museum mb-4">Enter your administrator credentials.</p>
+              <div id="admin-login-error" class="alert alert-danger d-none py-2 px-3 small" role="alert"></div>
+              <form id="admin-login-form">
+                <div class="mb-3">
+                  <label for="admin-user" class="form-label small">Username</label>
+                  <input type="text" id="admin-user" class="form-control" placeholder="admin" required>
                 </div>
-              </div>
-              <button type="submit" class="btn btn-primary w-100">Unlock Dashboard</button>
-            </form>
+                <div class="mb-4">
+                  <label for="admin-pass" class="form-label small">Password</label>
+                  <div class="input-group">
+                    <input type="password" id="admin-pass" class="form-control" placeholder="Password" required>
+                    <button type="button" class="btn btn-outline-navy btn-sm px-3" data-toggle-password="admin-pass" aria-label="Show password">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Unlock Dashboard</button>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -49,26 +61,26 @@
           <h1 class="h2 font-display mb-1">Admin Dashboard</h1>
           <p class="small text-muted-museum mb-0">Manage all projects, users, and comments from one place.</p>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2">
           <button type="button" class="btn btn-outline-navy btn-sm" id="admin-refresh-btn">Refresh</button>
           <button type="button" class="btn btn-danger-soft btn-sm" id="admin-reset-btn">Reset Demo Data</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="admin-logout-btn">Lock</button>
+          <button type="button" class="btn btn-outline-navy btn-sm" id="admin-logout-btn">Lock</button>
         </div>
       </div>
 
       <!-- Stats -->
       <div class="row g-3 mb-4" id="admin-stats"></div>
 
-      <!-- Tabs -->
-      <ul class="nav nav-pills gap-2 mb-3" id="admin-tabs" role="tablist">
+      <!-- Segmented Tabs -->
+      <ul class="nav nav-pills d-inline-flex p-1 bg-white border rounded-pill gap-1 mb-4" id="admin-tabs" role="tablist" style="border-color:var(--color-border)!important;box-shadow:var(--shadow-sm);">
         <li class="nav-item" role="presentation">
           <button class="btn btn-navy btn-sm active" id="tab-projects-btn" data-bs-toggle="pill" data-bs-target="#tab-projects" type="button" role="tab">Projects</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="btn btn-outline-navy btn-sm" id="tab-users-btn" data-bs-toggle="pill" data-bs-target="#tab-users" type="button" role="tab">Users</button>
+          <button class="btn btn-ghost btn-sm" id="tab-users-btn" data-bs-toggle="pill" data-bs-target="#tab-users" type="button" role="tab">Users</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="btn btn-outline-navy btn-sm" id="tab-comments-btn" data-bs-toggle="pill" data-bs-target="#tab-comments" type="button" role="tab">Comments</button>
+          <button class="btn btn-ghost btn-sm" id="tab-comments-btn" data-bs-toggle="pill" data-bs-target="#tab-comments" type="button" role="tab">Comments</button>
         </li>
       </ul>
 

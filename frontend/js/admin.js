@@ -45,20 +45,21 @@
     const activeProjects = projects.filter(p => !p.isDeleted).length;
     const archivedProjects = projects.filter(p => p.isDeleted).length;
 
-    // Single wide KPI summary bar
+    // Premium KPI summary bar with subtle dividers
     document.getElementById('admin-stats').innerHTML = `
       <div class="col-12">
-        <div class="bg-white border p-3 p-md-4" style="border-color:var(--color-border)!important;border-radius:14px;box-shadow:var(--shadow-sm);">
+        <div class="bg-white border p-3 p-md-4" style="border-color:var(--color-border)!important;border-radius:16px;box-shadow:0 8px 24px rgba(20,33,61,0.06);">
           <div class="row g-3">
             ${[
-              { label: 'TOTAL PROJECTS', value: projects.length, color: 'var(--color-navy)' },
-              { label: 'ACTIVE EXHIBITS', value: activeProjects, color: '#067647' },
-              { label: 'ARCHIVED', value: archivedProjects, color: 'var(--color-navy)' },
-              { label: 'USERS / COMMENTS', value: `${users.length} / ${comments.length}`, color: 'var(--color-coral)' }
-            ].map(s => `
-              <div class="col-6 col-md-3">
-                <div class="small fw-semibold text-muted-museum" style="font-size:0.72rem;letter-spacing:0.06em;">${Common.escapeHtml(s.label)}</div>
-                <div class="h3 font-display mb-0 mt-1" style="color:${s.color};">${Common.escapeHtml(s.value)}</div>
+              { label: 'TOTAL PROJECTS', value: projects.length, sub: 'All records', color: 'var(--color-navy)' },
+              { label: 'ACTIVE EXHIBITS', value: activeProjects, sub: 'Live on gallery', color: '#067647' },
+              { label: 'ARCHIVED', value: archivedProjects, sub: 'Soft-deleted', color: 'var(--color-navy)' },
+              { label: 'USERS / COMMENTS', value: `${users.length} / ${comments.length}`, sub: 'Creators / Notes', color: 'var(--color-coral)' }
+            ].map((s, idx) => `
+              <div class="col-6 col-md-3" style="${idx > 0 ? 'border-left:1px solid var(--color-border);padding-left:1.5rem;' : ''}">
+                <div class="small fw-semibold text-muted-museum" style="font-size:0.7rem;letter-spacing:0.08em;">${Common.escapeHtml(s.label)}</div>
+                <div class="h2 font-display mb-0 mt-1" style="color:${s.color};font-variant-numeric:tabular-nums;">${Common.escapeHtml(s.value)}</div>
+                <div class="small text-muted-museum" style="font-size:0.78rem;">${Common.escapeHtml(s.sub)}</div>
               </div>`).join('')}
           </div>
         </div>
@@ -86,7 +87,7 @@
                   <div>
                     <div class="d-flex align-items-center gap-2 mb-1">
                       <span class="small text-muted-museum fw-semibold">UL-${String(p.id).padStart(4, '0')}</span>
-                      <span class="museum-badge ${p.isDeleted ? 'museum-badge-navy' : 'museum-badge-coral'}" style="font-size:0.7rem;">
+                      <span class="museum-badge ${p.isDeleted ? 'museum-badge-navy' : ''}" style="font-size:0.7rem;${p.isDeleted ? '' : 'background:#ECFDF3;color:#067647;border-color:#A6F4C5;'}">
                         ${p.isDeleted ? 'Archived' : 'Active'}
                       </span>
                     </div>
@@ -240,7 +241,18 @@
         errEl.classList.add('d-none');
         sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
         Common.toast('Admin unlocked.', 'success');
-        updateGate();
+        // Segmented tab active styling
+    document.querySelectorAll('#admin-tabs [data-bs-toggle="pill"]').forEach(tab => {
+      tab.addEventListener('shown.bs.tab', () => {
+        document.querySelectorAll('#admin-tabs [data-bs-toggle="pill"]').forEach(t => {
+          const isAct = t.classList.contains('active');
+          t.classList.toggle('btn-navy', isAct);
+          t.classList.toggle('btn-ghost', !isAct);
+        });
+      });
+    });
+
+    updateGate();
       } else {
         errEl.textContent = 'Invalid admin username or password.';
         errEl.classList.remove('d-none');
@@ -249,7 +261,18 @@
 
     document.getElementById('admin-logout-btn').addEventListener('click', () => {
       sessionStorage.removeItem(ADMIN_AUTH_KEY);
-      updateGate();
+      // Segmented tab active styling
+    document.querySelectorAll('#admin-tabs [data-bs-toggle="pill"]').forEach(tab => {
+      tab.addEventListener('shown.bs.tab', () => {
+        document.querySelectorAll('#admin-tabs [data-bs-toggle="pill"]').forEach(t => {
+          const isAct = t.classList.contains('active');
+          t.classList.toggle('btn-navy', isAct);
+          t.classList.toggle('btn-ghost', !isAct);
+        });
+      });
+    });
+
+    updateGate();
     });
 
     document.getElementById('admin-project-search').addEventListener('input', render);
@@ -267,6 +290,17 @@
       Common.toast('Demo database reset.', 'success');
       render();
     });
+    // Segmented tab active styling
+    document.querySelectorAll('#admin-tabs [data-bs-toggle="pill"]').forEach(tab => {
+      tab.addEventListener('shown.bs.tab', () => {
+        document.querySelectorAll('#admin-tabs [data-bs-toggle="pill"]').forEach(t => {
+          const isAct = t.classList.contains('active');
+          t.classList.toggle('btn-navy', isAct);
+          t.classList.toggle('btn-ghost', !isAct);
+        });
+      });
+    });
+
     updateGate();
   });
 })();
